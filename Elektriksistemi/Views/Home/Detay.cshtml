@@ -1,0 +1,72 @@
+﻿@model List<Elektriksistemi.Business.Models.KullaniciBilgiModel>
+
+@{
+    var query = Context.Request.Query;
+}
+
+<h2>📄 Fatura Detayları</h2>
+
+<form method="get" asp-action="Detay" asp-controller="Home" class="mb-3">
+    <div class="row g-2">
+        <div class="col-auto">
+            <input type="text" name="faturaNo" class="form-control" placeholder="Fatura No ile Ara" value="@query["faturaNo"]" />
+        </div>
+        <div class="col-auto">
+            <select name="donem" class="form-select">
+                <option value="">Dönem Seç</option>
+                <option value="2025-04" selected="@(query["donem"] == "2025-04" ? "selected" : null)">2025-04</option>
+                <option value="2025-07" selected="@(query["donem"] == "2025-07" ? "selected" : null)">2025-07</option>
+                <option value="2025-08" selected="@(query["donem"] == "2025-08" ? "selected" : null)">2025-08</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <select name="odemeDurumu" class="form-select">
+                <option value="">Ödeme Durumu</option>
+                <option value="1" selected="@(query["odemeDurumu"] == "1" ? "selected" : null)">Ödendi</option>
+                <option value="0" selected="@(query["odemeDurumu"] == "0" ? "selected" : null)">Ödenmedi</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Ara</button>
+            <a asp-action="Detay" asp-controller="Home" class="btn btn-secondary">Temizle</a>
+        </div>
+    </div>
+</form>
+
+@if (Model != null && Model.Any())
+{
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Fatura No</th>
+                    <th>Dönem</th>
+                    <th>Tüketim Miktarı</th>
+                    <th>Tüketim Tutarı</th>
+                    <th>Ödeme Durumu</th>
+                    <th>Son Ödeme Tarihi</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                    <tr>
+                        <td>@item.FaturaNo</td>
+                        <td>@item.Donem.ToString("yyyy-MM")</td>
+                        <td>@item.TuketimMiktari</td>
+                        <td>@item.TuketimTutari</td>
+                        <td>@item.OdemeDurumu</td>
+                        <td>@(item.SonOdemeTarihi?.ToString("yyyy-MM-dd") ?? "Yok")</td>
+                    </tr>
+            }
+            </tbody>
+        </table>
+}
+else if (ViewBag.Bilgi != null)
+{
+        <div class="alert alert-info">@ViewBag.Bilgi</div>
+}
+else
+{
+        <p>Gösterilecek fatura bulunamadı.</p>
+}
+ 

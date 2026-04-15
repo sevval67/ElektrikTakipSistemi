@@ -1,0 +1,42 @@
+﻿@model List<Elektriksistemi.Business.Models.FaturaModel>
+@{
+    ViewBag.Title = "Fatura Seç";
+}
+
+<h2>Ödenmemiş Faturalarınız</h2>
+
+@if (!string.IsNullOrEmpty(ViewBag.Mesaj))
+{
+            <div class="alert alert-warning">
+        @ViewBag.Mesaj
+            </div>
+}
+else
+{
+            <form method="post" asp-action="FaturaOde">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Dönem</th>
+                            <th>Tutar</th>
+                            <th>Son Ödeme Tarihi</th>
+                            <th>Seç</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                @foreach (var fatura in Model)
+                {
+                                    <tr>
+                                        <td>@fatura.Donem</td>
+                                        <td>@fatura.tuketim_tutari ₺</td>
+                                        <td>@fatura.SonOdemeTarihi.ToString("dd.MM.yyyy")</td>
+                                        <td>
+                                            <input type="radio" name="fatura_no" value="@fatura.fatura_no" required />
+                                        </td>
+                                    </tr>
+                }
+                    </tbody>
+                </table>
+                <button type="submit" class="btn btn-primary">Faturayı Öde</button>
+            </form>
+}

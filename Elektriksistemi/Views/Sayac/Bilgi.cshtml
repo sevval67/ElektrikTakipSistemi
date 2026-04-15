@@ -1,0 +1,36 @@
+﻿
+@model Elektriksistemi.Business.Models.SayacBilgiModel
+
+
+@{
+    ViewData["Title"] = "Sayaç Bilgisi";
+}
+
+<h2>Sayaç Bilgisi</h2>
+
+@if (Model == null)
+{
+        <p>Sayaç bilgisi bulunamadı.</p>
+}
+else
+{
+        <table class="table table-bordered">
+            <tr>
+                <th>Sayaç No</th>
+                <td>@Model.SayacNo</td>
+            </tr>
+            <tr>
+                <th>Bağlantı Tarihi</th>
+                <td>@Model.BaglantiTarihi.ToString("dd.MM.yyyy")</td>
+            </tr>
+            <tr>
+                <th>Adres</th>
+                <td>@Model.Adres</td>
+            </tr>
+            <tr>
+                <th>Durum</th>
+                <td>@Model.Durum</td>
+            </tr>
+        </table>
+}
+<a href="/Home/Index" class="btn btn-primary">Ana sayfaya dön</a>

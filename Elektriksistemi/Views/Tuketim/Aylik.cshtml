@@ -1,0 +1,37 @@
+﻿@model List<Elektriksistemi.Business.Models.AylikTuketimModel>
+
+<h2>Aylık Enerji Tüketimi Grafiği (kWh)</h2>
+
+<canvas id="tuketimChart" width="400" height="200"></canvas>
+
+@section Scripts {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            const ctx = document.getElementById('tuketimChart').getContext('2d');
+
+            const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(x => x.Donem)));
+            const data = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(x => x.TuketimMiktari)));
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Tüketim (kWh)',
+                        data: data,
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        </script>
+}

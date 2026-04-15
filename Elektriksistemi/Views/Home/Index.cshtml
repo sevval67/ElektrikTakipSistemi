@@ -1,0 +1,88 @@
+﻿@model Elektriksistemi.Business.Models.KullaniciBilgiModel
+
+@{
+    ViewData["Title"] = "Elektrik Takip Paneli";
+}
+@if (ViewBag.Uyari != null)
+{
+        <div class="alert alert-warning">
+        @ViewBag.Uyari
+        </div>
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="d-flex justify-content-end me-3 mt-3">
+    <a asp-controller="Kullanici" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">⚙️ Profil Düzenle</a>
+
+</div>
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h2 class="text-primary">⚡ Elektrik Takip Sistemi</h2>
+        @if (Model?.KullaniciAdi != null)
+        {
+                <h5 class="text-success">Hoş Geldiniz, @Model.KullaniciAdi!</h5>
+        }
+        else
+        {
+                <h5 class="text-warning">Hoş Geldiniz!</h5>
+        }
+
+        <p class="text-muted">Aşağıdan tüketiminizi ve faturalarınızı takip edebilirsiniz.</p>
+    </div>
+
+    <div class="row text-center">
+
+        <!-- Güncel Tüketim -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow border-primary">
+                <div class="card-body">
+                    <h5 class="card-title">🔌 Güncel Tüketim</h5>
+                    <p class="card-text display-6 text-primary">
+                        @(Model.TuketimMiktari != 0 ? $"{Model.TuketimMiktari} kWh" : "Veri yok")
+                    </p>
+                    <p class="text-muted">Bu ayki toplam elektrik tüketiminiz.</p>
+                    <hr />
+                    <p class="text-muted mb-1"><strong>Sayaç No:</strong> @(Model.SayacNo ?? "Yok")</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fatura Durumu -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow border-success">
+                <div class="card-body">
+                    <h5 class="card-title">💸 Fatura Durumu</h5>
+                    <p class="card-text display-6 text-success">
+                        @(Model.TuketimTutari != null ? $"₺{Model.TuketimTutari}" : "Veri Yok")
+                    </p>
+                    <p class="text-muted">Ödemeniz gereken fatura tutarı.</p>
+                    <hr />
+                    <p class="text-muted"><strong>Fatura No:</strong> @(Model.FaturaNo ?? "Yok")</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Son Ödeme Tarihi -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow border-warning">
+                <div class="card-body">
+                    <h5 class="card-title">📅 Son Ödeme Tarihi</h5>
+                    <p class="card-text display-6 text-warning">
+                        @(Model.SonOdemeTarihi != null ? Model.SonOdemeTarihi.Value.ToString("dd.MM.yyyy") : "Belirtilmemiş")
+                    </p>
+                    <p class="text-muted">Gecikme yaşamamak için zamanında ödeyin.</p>
+                    <a href="/Odeme/FaturaSec" class="btn btn-success mt-2">💳 Ödeme Yap</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/Sayac/Bilgi" class="btn btn-outline-secondary me-2">Sayaç Bilgisi</a>
+        <a href="/Home/Detay" class="btn btn-outline-secondary me-2">Fatura Detay</a>
+        <a href="/Tuketim/Aylik" class="btn btn-outline-secondary me-2">Aylık Enerji Tüketimi Grafiği</a>
+        <a href="/Home/CikisYap" class="btn btn-danger">Çıkış Yap</a>
+    </div>
+</div>
